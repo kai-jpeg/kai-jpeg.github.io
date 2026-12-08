@@ -1,0 +1,8 @@
+body {
+    background-color: black;
+    color: green;
+}
+a {text-decoration: none;}
+a:visited {
+    color: blue;
+}
