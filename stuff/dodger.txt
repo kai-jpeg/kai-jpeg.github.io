@@ -1,0 +1,22 @@
+while (true) {
+  var index = 0;
+  while (index < 360) {
+    while (scan(index) != Infinity) {
+      while (scan(index) > 30 && scan(index) < Infinity) {
+        cannon(index, scan(index));
+        swim(index, 300);
+      }
+      while (scan(index) != Infinity) {
+        cannon(index, scan(index));
+        for (let i = 0;i < 100;i++) {swim(index + 90, 300);}
+        cannon(index, scan(index));
+        stop();
+        for (let i = 0;i < 100;i++) {swim(index - 90, 300);}
+        cannon(index, scan(index));
+        stop();
+      }
+    }
+    scan(index);
+    index += 3;
+  }
+}

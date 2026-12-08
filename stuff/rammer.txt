@@ -1,0 +1,37 @@
+while (true) {
+  var dir = 0;
+  var oldhealth = health();
+  while (dir < 360) {
+    while (scan(dir) != Infinity) {
+      if (health() > 70) {
+        while (scan(dir) > 1) {
+          if (scan(dir) ==  Infinity) {
+            break;
+          } else if (oldhealth != health()) {
+            for (let i = 0;i < 100;i++) {swim(dir - 90, 100);}
+            stop();
+            oldhealth = health();
+          } else {
+            swim(dir, 100);
+            cannon(dir, scan(dir));
+          }
+        }
+      } else {
+        while (scan(dir) > 70) {
+          if (scan(dir) == Infinity) {
+            break;
+          } else {
+            swim(dir, 100);
+          }
+        }
+        stop();
+        if (oldhealth != health()) {
+          for (let i = 0;i < 100;i++) {swim(dir + 90, 100);}
+          stop();
+          oldhealth = health();
+        } else {cannon(dir, scan(dir));}
+      }
+    }
+    dir += 3;
+  }
+}

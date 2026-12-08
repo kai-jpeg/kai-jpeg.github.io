@@ -1,0 +1,51 @@
+// wanderer
+var corner = 0; // 0 = top left, 1 = top right, 2 = bottom right, 3 = bottom left
+var aim = 225;
+function attack(min, max) {
+  var max_ = max;
+  if (aim < max_) {
+    aim += 1;
+  } else {
+    aim = min;
+  }
+  while (scan(aim) != Infinity && scan(aim) < 90) {
+    cannon(aim, scan(aim));
+  }
+}
+function move(speed=50) { // move when damaged
+  if (corner == 0) { // if top left, then move to top right
+    while (getX() < 90) {
+      swim(0, speed);
+      attack(225, 310);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 1) { // if top right, then move to bottom right
+    while (getY() > 10) {
+      swim(270, speed);
+      attack(135, 225);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 2) { // if bottom right, then move to bottom left
+    while (getX() > 10) {
+      swim(180, speed);
+      attack(45, 135);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 3) { // if bottom left, move to top left
+    while (getY() < 90) {
+      swim(90, speed);
+      attack(0, 45);
+    }
+    stop();
+    corner = 0;
+    var aim = 225;
+  }
+}
+for (let i = 0; i < 100;i++) {swim(135, 300);} // move to the top left corner
+stop();
+while (true) {
+  move();
+}

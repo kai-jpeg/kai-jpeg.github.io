@@ -1,0 +1,61 @@
+// sniper copycat, lol
+var corner = 0; // 0 = top left, 1 = top right, 2 = bottom right, 3 = bottom left
+var oldH = health(); // used for detecting damage
+function move(speed=50) { // move when damaged
+  if (corner == 0) { // if top left, then move to top right
+    while (getX() < 80) {
+      swim(0, speed);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 1) { // if top right, then move to bottom right
+    while (getY() > 20) {
+      swim(270, speed);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 2) { // if bottom right, then move to bottom left
+    while (getX() > 20) {
+      swim(180, speed);
+    }
+    stop();
+    corner += 1;
+  } else if (corner == 3) { // if bottom left, move to top left
+    while (getY() < 80) {
+      swim(90, speed);
+    }
+    stop();
+    corner = 0;
+  }
+}
+function camp(min, max, minus=false) {
+    var aim;
+    aim = min;
+    while (aim < max) {
+      while (scan(aim) != Infinity) {
+        if (oldH != health()) {
+          move(300);
+          oldH = health();
+          break;
+        } else if (scan(aim) > 80) {
+          break;
+        } else {
+          cannon(aim, scan(aim));
+        }
+      }
+      aim += 1;
+    }
+}
+for (let i = 0; i < 100;i++) {swim(135, 300);} // move to the top left corner
+stop();
+while (true) {
+  if (corner == 0) {
+    camp(270, 360);
+  } else if (corner == 1) {
+    camp(180, 270);
+  } else if (corner == 2) {
+    camp(90, 180);
+  } else if (corner == 3) {
+    camp(0, 90);
+  }
+}
